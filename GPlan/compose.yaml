@@ -1,0 +1,10 @@
+services:
+  orbit:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8192:8080"
+    volumes:
+      - orbit-data:/data
+volumes:
+  orbit-data:

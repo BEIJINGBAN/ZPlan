@@ -1,0 +1,12 @@
+.work/
+dist/
+node_modules/
+data/*
+!data/.keep
+*.db*
+*.sqlite*
+.env*
+*.log
+*.exe
+gplan
+gplan-local

@@ -1,0 +1,268 @@
+[
+  {
+    "name": "list_cycles",
+    "description": "查询项目周期",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false
+    }
+  },
+  {
+    "name": "list_labels",
+    "description": "列出工作区标签及颜色",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false
+    }
+  },
+  {
+    "name": "list_projects",
+    "description": "列出当前工作区的项目",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false
+    }
+  },
+  {
+    "name": "list_members",
+    "description": "列出可指派的成员",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false
+    }
+  },
+  {
+    "name": "list_tasks",
+    "description": "按 ID 倒序返回最多 100 个任务，before 传上一页最小 ID",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "project": {
+          "type": "integer"
+        },
+        "before": {
+          "type": "integer"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false
+    }
+  },
+  {
+    "name": "create_task",
+    "description": "创建任务，assignee_id 只能使用成员 ID",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "project": {
+          "type": "integer"
+        },
+        "title": {
+          "type": "string"
+        },
+        "start": {
+          "type": "string",
+          "description": "YYYY-MM-DD，空字符串清空"
+        },
+        "due": {
+          "type": "string",
+          "description": "YYYY-MM-DD，空字符串清空"
+        },
+        "note": {
+          "type": "string"
+        },
+        "s": {
+          "type": "integer",
+          "description": "0 待规划，1 待处理，2 进行中，3 已完成，4 已取消"
+        },
+        "r": {
+          "type": "integer",
+          "description": "优先级 0 低，1 中，2 高，3 紧急"
+        },
+        "t": {
+          "type": "integer",
+          "description": "工作区标签 ID，取自 list_labels"
+        },
+        "extra_tags": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          },
+          "description": "附加标签 ID，不重复且不包含主标签 t"
+        },
+        "assignee_id": {
+          "type": "integer"
+        },
+        "days": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 30,
+          "description": "预计工时（天）"
+        },
+        "parent_id": {
+          "type": "integer",
+          "description": "同项目父工作项 ID"
+        },
+        "cycle_id": {
+          "type": "integer",
+          "description": "同项目周期 ID"
+        }
+      },
+      "required": [
+        "project",
+        "title"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false
+    }
+  },
+  {
+    "name": "change_status",
+    "description": "修改状态，rev 取自 list_tasks",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer"
+        },
+        "rev": {
+          "type": "integer"
+        },
+        "s": {
+          "type": "integer",
+          "description": "0 待规划，1 待处理，2 进行中，3 已完成，4 已取消"
+        }
+      },
+      "required": [
+        "id",
+        "rev",
+        "s"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false
+    }
+  },
+  {
+    "name": "schedule_task",
+    "description": "设置开始和截止日期，rev 取自 list_tasks",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer"
+        },
+        "rev": {
+          "type": "integer"
+        },
+        "start": {
+          "type": "string",
+          "description": "YYYY-MM-DD，空字符串清空"
+        },
+        "due": {
+          "type": "string",
+          "description": "YYYY-MM-DD，空字符串清空"
+        }
+      },
+      "required": [
+        "id",
+        "rev",
+        "start",
+        "due"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false
+    }
+  },
+  {
+    "name": "estimate_task",
+    "description": "设置预计工时，rev 取自 list_tasks",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer"
+        },
+        "rev": {
+          "type": "integer"
+        },
+        "days": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 30,
+          "description": "预计工时（天）"
+        }
+      },
+      "required": [
+        "id",
+        "rev",
+        "days"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false
+    }
+  },
+  {
+    "name": "add_comment",
+    "description": "添加评论",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer"
+        },
+        "body": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "body"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false
+    }
+  }
+]

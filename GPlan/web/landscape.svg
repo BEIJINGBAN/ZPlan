@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 214">
+<defs><linearGradient id="s" x2="0" y2="1"><stop stop-color="#16518d"/><stop offset=".65" stop-color="#8affda"/></linearGradient><linearGradient id="m" x2=".8" y2=".3"><stop stop-color="#062459"/><stop offset="1" stop-color="#1398a5"/></linearGradient><filter id="n"><feTurbulence baseFrequency=".61" numOctaves="3" stitchTiles="stitch"/></filter></defs>
+<path fill="url(#s)" d="M0 0H500V214H0z"/><circle cx="333" cy="89" r="44" fill="#fff3d6"/>
+<path fill="#50c5bd" d="M0 120Q99 34 230 106T500 64V214H0Z"/>
+<path fill="#238da4" d="M0 82C115 56 192 183 350 112Q460 60 500 88V214H0Z"/>
+<path fill="url(#m)" d="M0 101C115 77 220 210 500 105V214H0Z"/>
+<path fill="#103c70" d="M0 189C145 142 211 223 378 138Q450 104 500 104V214H0Z"/>
+<path fill="#001653" d="M0 135Q60 136 155 177T500 156V214H0Z"/><path filter="url(#n)" opacity=".19" d="M0 0H500V214H0z"/></svg>

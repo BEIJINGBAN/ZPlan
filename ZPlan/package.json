@@ -1,5 +1,5 @@
 {
-  "name":"gplan-work","version":"5.2.0","private":true,"type":"module",
+  "name":"zplan-work","version":"5.2.0","private":true,"type":"module",
   "engines":{"node":">=24"},
   "scripts":{
     "dev":"node scripts/dev.mjs",

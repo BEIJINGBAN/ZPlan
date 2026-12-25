@@ -32,7 +32,7 @@ func external(w http.ResponseWriter, r *http.Request, x M, run func(string) []M,
 			if version != "2025-03-26" && version != "2025-06-18" {
 				version = "2025-11-25"
 			}
-			rpc(M{"protocolVersion": version, "serverInfo": M{"name": "GPlan", "version": "3.0"}, "capabilities": M{"tools": M{}}})
+			rpc(M{"protocolVersion": version, "serverInfo": M{"name": "ZPlan", "version": "3.0"}, "capabilities": M{"tools": M{}}})
 			return
 		case "server/discover":
 			rpc(M{"supportedVersions": []string{"2026-07-28"}, "capabilities": M{"tools": M{}}})

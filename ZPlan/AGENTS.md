@@ -1,4 +1,4 @@
-# GPlan 开发约定
+# ZPlan 开发约定
 
 先读 START-HERE.md、docs/HANDOFF.md、docs/OPERATIONS.md。对照当前代码和 git status 判断版本，文档是交接时的快照。中文沟通，直接说明结论、改动及验证结果。
 

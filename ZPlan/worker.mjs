@@ -70,22 +70,22 @@ let answer=(obj,status=200)=>mcp?rpc({content:[{type:'text',text:JSON.stringify(
 let name=mcp?j.params?.name:j.op,args=mcp?j.params?.arguments:j
 if(mcp){
 if(j.method==='server/discover')return rpc({supportedVersions:['2026-07-28'],capabilities:{tools:{}}})
-if(j.method==='initialize')return rpc({protocolVersion:['2025-03-26','2025-06-18','2025-11-25'].includes(j.params?.protocolVersion)?j.params.protocolVersion:'2025-11-25',capabilities:{tools:{}},serverInfo:{name:'GPlan',version:'3.0'}})
+if(j.method==='initialize')return rpc({protocolVersion:['2025-03-26','2025-06-18','2025-11-25'].includes(j.params?.protocolVersion)?j.params.protocolVersion:'2025-11-25',capabilities:{tools:{}},serverInfo:{name:'ZPlan',version:'3.0'}})
 if(j.method?.startsWith('notifications/'))return new Response(null,{status:202})
 if(j.method==='ping')return rpc({})
-if(j.method==='tools/list')return rpc({tools:native?[...catalog,{name:'connect_gplan',description:'生成 10 分钟配对码，请用户在 GPlan 账号设置的 API 与 MCP 中确认连接。不要索取用户密码或 API 密钥。',inputSchema:{type:'object',properties:{}}}]:catalog})
+if(j.method==='tools/list')return rpc({tools:native?[...catalog,{name:'connect_zplan',description:'生成 10 分钟配对码，请用户在 ZPlan 账号设置的 API 与 MCP 中确认连接。不要索取用户密码或 API 密钥。',inputSchema:{type:'object',properties:{}}}]:catalog})
 if(j.method!=='tools/call')return res({jsonrpc:'2.0',id:j.id??null,error:{code:-32601,message:'Unknown method'}})
 }
 let identity=actor?'mcp:'+await hash(actor):null
 let stmt=(k,x)=>env.DB.prepare(sql[k]).bind(JSON.stringify(x))
-if(identity&&name==='connect_gplan'){
+if(identity&&name==='connect_zplan'){
 let code=random().slice(0,14)
 await stmt('code',{identity,code}).first()
-return answer({code,instructions:'在 GPlan 账号设置 → API 与 MCP 中输入此码，10 分钟有效。如已关联，请先撤销原连接。'})}
+return answer({code,instructions:'在 ZPlan 账号设置 → API 与 MCP 中输入此码，10 分钟有效。如已关联，请先撤销原连接。'})}
 let token=r.headers.get('Authorization')?.match(/^Bearer (gp_[a-f0-9]{64})$/i)?.[1]
 let secret=identity||(token?await hash(token):'')
 let grant=secret&&await stmt('grant',{secret}).first()
-if(!grant)return answer({error:native?'请先调用 connect_gplan，在 GPlan 中确认配对':'Bearer token required'},401)
+if(!grant)return answer({error:native?'请先调用 connect_zplan，在 ZPlan 中确认配对':'Bearer token required'},401)
 if(!catalog.some(t=>t.name===name))return answer({error:'Unknown tool'},400)
 let read=name.startsWith('list_')
 if(!read&&grant.scope!=='write')return answer({error:'Read only'},403)

@@ -54,7 +54,7 @@ func main() {
 		check(err)
 	}
 	if v < 3 {
-		schema, _ := files.ReadFile("drizzle/0002_gplan.sql")
+		schema, _ := files.ReadFile("drizzle/0002_zplan.sql")
 		_, err = db.Exec("BEGIN;" + string(schema) + "\nPRAGMA user_version=3;COMMIT;")
 		check(err)
 	}

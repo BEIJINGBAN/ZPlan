@@ -8,5 +8,5 @@ data/*
 .env*
 *.log
 *.exe
-gplan
-gplan-local
+zplan
+zplan-local

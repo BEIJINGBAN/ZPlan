@@ -10,10 +10,10 @@ db.exec(fs.readFileSync('drizzle/0000_orbit.sql','utf8')+';PRAGMA user_version=1
 db.prepare("INSERT INTO accounts VALUES(?,'old','owner','X','old')").run(createHash('sha256').update('test-key').digest('hex'))
 db.prepare("INSERT INTO boards VALUES('old',1,?,'X')").run(JSON.stringify({projects:['Old'],tasks:[{id:42,p:0,s:1,r:1,t:3,title:'legacy',a:3,comments:['test']}]}))}
 let disk=new DatabaseSync(file);init(disk);disk.close()
-let child=spawn(process.env.BIN||'./gplan',[],{env:{...process.env,ORBIT_DB:file,ORBIT_ADDR:'127.0.0.1:18095'},stdio:'inherit'})
+let child=spawn(process.env.BIN||'./zplan',[],{env:{...process.env,ORBIT_DB:file,ORBIT_ADDR:'127.0.0.1:18095'},stdio:'inherit'})
 try{
 let db=new DatabaseSync(':memory:');init(db);db.exec(fs.readFileSync('drizzle/0001_members.sql','utf8'))
-db.exec(fs.readFileSync('drizzle/0002_gplan.sql','utf8'))
+db.exec(fs.readFileSync('drizzle/0002_zplan.sql','utf8'))
 let DB={batch:qs=>qs.map(q=>q.all()),prepare(s){let q=db.prepare(s);return {all:()=>q.all(),bind:v=>({all:()=>({results:q.all({'?1':v})}),first:()=>q.get({'?1':v} )})}}}
 db.exec(fs.readFileSync('drizzle/0003_labels.sql','utf8'))
 db.exec(fs.readFileSync('drizzle/0004_cycles.sql','utf8'))

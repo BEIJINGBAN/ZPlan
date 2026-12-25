@@ -1,14 +1,14 @@
-# GPlan 5.2 · Go + SQLite
-Linux x86_64。解压后在 GPlan 目录运行 docker compose up -d --build 。内含静态编译的程序，容器无需下载基础镜像。默认只发布到 127.0.0.1:8192。使用 HTTPS 反向代理，并覆盖 X-Forwarded-Proto 为 https。若 Nginx Proxy Manager 在另一容器，加入同一用户定义网络后代理 http://orbit:8080。直接运行 ./gplan 默认监听 127.0.0.1:8080，使用当前目录 orbit.db。可用 ORBIT_ADDR、ORBIT_DB 改写。公网站点和自托管数据库独立。
+# ZPlan 5.2 · Go + SQLite
+Linux x86_64。解压后在 ZPlan 目录运行 docker compose up -d --build 。内含静态编译的程序，容器无需下载基础镜像。默认只发布到 127.0.0.1:8192。使用 HTTPS 反向代理，并覆盖 X-Forwarded-Proto 为 https。若 Nginx Proxy Manager 在另一容器，加入同一用户定义网络后代理 http://orbit:8080。直接运行 ./zplan 默认监听 127.0.0.1:8080，使用当前目录 orbit.db。可用 ORBIT_ADDR、ORBIT_DB 改写。公网站点和自托管数据库独立。
 ## 从旧版升级
 先停服，备份整个数据库目录或 Docker 卷（含 WAL、SHM），确认数据库路径和权限。沿用以前的 Compose 项目名和卷 orbit-data，替换程序并重新构建启动。不要执行 down -v。程序启动时自动升级旧库表结构。回滚需停服并恢复旧程序和备份。定期异机保存整库备份，JSON 导出不含密码、会话等，不能直接用于还原数据库。
 ## 使用
 新用户注册后自动拥有独立工作区。已有旧密钥请点“旧密钥迁移”设置新账号，每个旧密钥只能认领一次。首次认领导入原工作区项目、任务和评论。旧预设负责人无法可靠关联用户，统一变为未分配。旧历史可由管理员在任务记录中导出。
 在“成员与邀请”按用户名邀请，接受后左侧可切换工作区。角色作用于整个工作区。只读成员可查看，编辑成员可操作项目、任务、评论，管理员另可管理权限、导出和恢复任务。保存时检查任务版本，冲突时表单保留，先复制未保存内容再刷新。刷新获取其他人的更新。账号设置可改昵称和密码。记住登录 30 天，否则使用最长 12 小时的会话 Cookie。无邮件找回，建议使用密码管理器。开放注册，建议私人自托管在反代层限制访问。Go 版限流按直接连接 IP 计算，共用反代时共享配额。
 ## 开发
-安装 Linux Go 1.24.6 或兼容新版、GCC 和静态 libc。运行 go build -ldflags '-s -w -linkmode external -extldflags -static' -o gplan . 。queries.json 为共享 SQL，gen.mjs 为生成脚本，发布后不可修改已执行的迁移，后续请新增迁移。Node 24 执行 node build.mjs 然后 node test.mjs，会使用临时数据库和端口 18095 测试两套实现。Docker 容器未在构建环境启动验证。
+安装 Linux Go 1.24.6 或兼容新版、GCC 和静态 libc。运行 go build -ldflags '-s -w -linkmode external -extldflags -static' -o zplan . 。queries.json 为共享 SQL，gen.mjs 为生成脚本，发布后不可修改已执行的迁移，后续请新增迁移。Node 24 执行 node build.mjs 然后 node test.mjs，会使用临时数据库和端口 18095 测试两套实现。Docker 容器未在构建环境启动验证。
 
-## GPlan 5.2 接口
+## ZPlan 5.2 接口
 从 Orbit 2 升级时保留数据库名、环境变量和 Compose 卷。若原 Compose 项目叫 orbit，在新目录用 docker compose -p orbit up -d --build，避免新建空卷。
 进入 API 与 MCP，选择当前工作区并创建密钥。默认只读，按需选择读写。90 天有效，移除成员、修改密码或主动撤销会失效。始终通过 HTTPS 访问，密钥保存在本地凭据管理器，避免写进脚本或聊天。
 - API 使用 POST /api/v1，Content-Type 为 application/json，Authorization 为 Bearer 加空格和密钥。

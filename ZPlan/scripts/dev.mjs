@@ -44,4 +44,4 @@ createServer(async(req,res)=>{
   if(out['set-cookie'])out['set-cookie']=out['set-cookie'].replace('__Host-orbit=', 'gp_preview=').replace('; Secure;', ';')
   res.writeHead(r.status,out).end(Buffer.from(await r.arrayBuffer()))
  }catch(err){console.error(err.message);res.writeHead(500).end()}
-}).listen(port,'127.0.0.1',()=>console.log('GPlan preview  http://'+host))
+}).listen(port,'127.0.0.1',()=>console.log('ZPlan preview  http://'+host))

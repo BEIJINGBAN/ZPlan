@@ -3,14 +3,14 @@
 ## 选择运行方式
 
 - 日常在 Windows 或 Linux 用 Node 24 运行 node scripts/dev.mjs。仅使用内置模块，预览启动会重新生成 SQL、工具目录和 dist。
-- Linux x86_64 可直接 chmod +x gplan 后执行 ./gplan。默认使用当前目录 orbit.db 与 127.0.0.1:8080。ORBIT_DB 和 ORBIT_ADDR 可覆盖默认值。
+- Linux x86_64 可直接 chmod +x zplan 后执行 ./zplan。默认使用当前目录 orbit.db 与 127.0.0.1:8080。ORBIT_DB 和 ORBIT_ADDR 可覆盖默认值。
 - Dockerfile 使用已有 Linux 二进制。执行 docker compose up -d --build 后访问 http://127.0.0.1:8192 。先关掉同端口的预览。Docker 构建不会自动编译 Go，前端也嵌在 Go 程序里。
-- 修改后重新打包，用 Linux x86_64 或 WSL，准备 Go 1.24.6 或兼容更新版本、GCC、静态 libc 开发库、Node 24。首次编译需能获取 go.mod 锁定的 go-sqlite3 v1.14.32，或已有模块缓存。执行 sh scripts/build-linux.sh。脚本先生成资源、编译、测试，成功后替换 gplan。再重建 Docker 镜像。
+- 修改后重新打包，用 Linux x86_64 或 WSL，准备 Go 1.24.6 或兼容更新版本、GCC、静态 libc 开发库、Node 24。首次编译需能获取 go.mod 锁定的 go-sqlite3 v1.14.32，或已有模块缓存。执行 sh scripts/build-linux.sh。脚本先生成资源、编译、测试，成功后替换 zplan。再重建 Docker 镜像。
 - 单独构建托管 Worker 用 npm run build。真实发布还需要原平台的项目访问权、数据库绑定及迁移。预览适配器不能充当生产服务。
 
 ## 验证
 
-在 Linux x86_64 运行 npm test，确保 /tmp 可写且端口 18095 可用。脚本用临时 SQLite 和本机 Go 进程，预期 Worker passed 与 Go passed。Worker 使用本地 SQLite 模拟绑定。npm test 默认测包里的 gplan，修改源码后应先执行上面的重新编译脚本。
+在 Linux x86_64 运行 npm test，确保 /tmp 可写且端口 18095 可用。脚本用临时 SQLite 和本机 Go 进程，预期 Worker passed 与 Go passed。Worker 使用本地 SQLite 模拟绑定。npm test 默认测包里的 zplan，修改源码后应先执行上面的重新编译脚本。
 
 手动验收可以新建测试账号、项目和任务，设置两个标签及起止日期，在另一标签页看增量更新。创建子项并完成，检查父卡进度。取消父任务后确认保留记录，切换表格、日历、甘特图。用只读账号确认无法改状态。不要用真实工作区做破坏性测试。
 

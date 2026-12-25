@@ -1,6 +1,6 @@
 # 项目交接 · 2026-12-25
 
-GPlan 参考 Plane 的使用体验独立开发。最初叫 Orbit，从浏览器本地版逐步演进到账号、工作区和持久化存储。目标是个人和小团队使用，服务器约 1.5 GB 内存，避免引入额外常驻服务。v4 的历史测试在千条任务和评论下峰值约 24 MiB，不作为新版容量保证。
+ZPlan 参考 Plane 的使用体验独立开发。最初叫 Orbit，从浏览器本地版逐步演进到账号、工作区和持久化存储。目标是个人和小团队使用，服务器约 1.5 GB 内存，避免引入额外常驻服务。v4 的历史测试在千条任务和评论下峰值约 24 MiB，不作为新版容量保证。
 
 ## 保留的产品决定
 
@@ -15,9 +15,9 @@ GPlan 参考 Plane 的使用体验独立开发。最初叫 Orbit，从浏览器�
 
 | 文件 | 职责 |
 | --- | --- |
-| web/index.html、gplan.css、icons.js | 页面结构、基础及覆盖样式、本地图标 |
+| web/index.html、zplan.css、icons.js | 页面结构、基础及覆盖样式、本地图标 |
 | web/app.js | 登录、成员、工作区、筛选、主渲染 |
-| web/cards.js、gplan.js | 卡片、乐观更新、抽屉、日期、标签、密钥 |
+| web/cards.js、zplan.js | 卡片、乐观更新、抽屉、日期、标签、密钥 |
 | web/cycles.js、views.js | 周期与子项、五视图、增量同步和局部更新 |
 | gen.mjs → queries.json | 共享参数化 SQL 和权限约束 |
 | tools.mjs → tools.json | MCP 工具定义 |
